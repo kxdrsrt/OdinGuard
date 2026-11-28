@@ -177,6 +177,14 @@ traceable; the server-side rules work regardless of the client. See the "hurdle 
 OdinGuard is free. If it helps your server, you can support its development through the links at the top (GitHub
 Sponsors, Ko-fi, Open Collective, Patreon, Liberapay).
 
+## Credits and attribution
+
+OdinGuard is made by **Chuu** ([kxdrsrt](https://github.com/kxdrsrt)).
+
+**Attribution policy of this project:** keep the credit in every fork, rebuild and redistribution: the author credit and the link to <https://github.com/kxdrsrt> in the README, in the Studio (About) and in the documentation of your build, and the copyright notice with the author's name in `LICENSE-MIT` and `NOTICE`. Please do not remove, hide or rewrite them. Operators may use OdinGuard for their own server; the credit stays.
+
+What the licence itself requires: under MIT you must keep the copyright and licence notice (the author's name is in it); under Apache-2.0 you must keep the notices of the `NOTICE` file as well. A visible credit in the user interface is **not** a condition of either licence. It is this project's policy and request, so a fork that removes it is still within the licence but is not what the author asks for. If you want the credit to be a binding condition for future versions, the licence has to change (for example AGPL-3.0 with an attribution term under its section 7(b)); the versions already published stay under MIT OR Apache-2.0.
+
 ## Licence
 
 MIT OR Apache-2.0 (your choice): [LICENSE-MIT](LICENSE-MIT), [LICENSE-APACHE](LICENSE-APACHE). Third-party: Monocypher (CC0/BSD-2), MinHook (BSD-2), fonts (OFL).
