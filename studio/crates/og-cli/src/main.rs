@@ -32,7 +32,8 @@ enum Cmd {
     /// Print a profile (migrated) as JSON
     Show { profile: PathBuf },
     /// Read the GRFs of a client folder (DATA.INI) into the profile's GRF manifest
-    GrfScan { profile: PathBuf, #[arg(long)] client: PathBuf, #[arg(long)] full: bool, #[arg(long, default_value_t = 512)] full_max_mb: u64, #[arg(long)] keep_previous: bool, #[arg(long)] optional: Vec<String> },
+    GrfScan { profile: PathBuf, #[arg(long)] client: PathBuf, #[arg(long)] full: bool, #[arg(long, default_value_t = 512)] full_max_mb: u64, #[arg(long)] keep_previous: bool, #[arg(long)] optional: Vec<String>, /// GRFs the server does not check at all (players bring their own, e.g. data.grf): not scanned, and dropped from the profile
+    #[arg(long)] skip: Vec<String> },
     /// Size, tail hash and full hash of a GRF (the values of an og_grf_file / og_grf_mod line)
     GrfHash { grf: PathBuf },
     /// Make the LGP skill sounds (group lgp-sound) from the operator's own client: data/wav/og_<skill id>.wav
@@ -148,9 +149,12 @@ fn run(cli: Cli) -> Result<()> {
             println!("ok");
         }
         Cmd::Registry => print(&reg()?),
-        Cmd::GrfScan { profile, client, full, full_max_mb, keep_previous, optional } => {
+        Cmd::GrfScan { profile, client, full, full_max_mb, keep_previous, optional, skip } => {
             let mut p = Profile::load(&profile)?;
+            let skipped = |n: &str| skip.iter().any(|s| s.eq_ignore_ascii_case(n));
             let mut scan = og_core::grf::scan_client_limited(&client, full, full_max_mb * 1024 * 1024)?;
+            scan.retain(|f| !skipped(&f.name));
+            p.grf.files.retain(|f| !skipped(&f.name));
             for f in &mut scan {
                 f.required = !optional.iter().any(|o| o.eq_ignore_ascii_case(&f.name));
                 println!("{} {} bytes tail {}{}{}", f.name, f.size, &f.tail[..16], if f.full.is_empty() { "" } else { " + full hash" }, if f.required { "" } else { " (optional)" });
