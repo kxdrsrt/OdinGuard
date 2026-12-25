@@ -1,10 +1,10 @@
 #!/bin/sh
 # Copies the OdinGuard server module from xAthena into server/ (the release copy of the server side)
 # and lists every hook line outside the module in server/HOOKS.txt.
-# Usage: tools/sync_server.sh [xathena dir]   (default: $XATHENA or ../xAthena-HR)
+# Usage: tools/sync_server.sh [xathena dir]   (default: $XATHENA or ../ro-xAthena-HR)
 set -e
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
-X=${1:-${XATHENA:-$ROOT/../xAthena-HR}}
+X=${1:-${XATHENA:-$ROOT/../ro-xAthena-HR}}
 [ -f "$X/src/common/odinguard.cpp" ] || { echo "no OdinGuard module in $X" >&2; exit 1; }
 
 for f in og_proto.h og_wire.h og_wire.c; do

@@ -9,7 +9,7 @@ statische Disassemblierung von `alpha.exe` mit Capstone – nichts ausgeführt) 
 Quelltext/Konfiguration gelesen (xAthena, roBrowserLegacy) · **[vermutet]** = plausible Ableitung, im Spiel
 nicht geprüft.
 
-Quellen (nur gelesen): xAthena `/Users/k/Dev/xAthena-HR` (Branch `development` = HR, `m-lr` = M-LR),
+Quellen (nur gelesen): xAthena `/Users/k/Dev/ro-xAthena-HR` (Branch `development` = HR, `m-lr` = M-LR),
 Client `client-dev/ragnarok` (`alpha.exe` 2018-06-20, SHA-256 `9f7a0e09…b127`; `data.grf`, `cdata.grf`,
 `core.grf`), Mod-GRFs aus `RANDOM RESOURCES` (WOERO `woero/woerol/woerop`, `dark`, `dark2`, `woe`, `woebg`,
 `Thoth`, `nodelay`, Burning Legacy `burn`, `kdom`, zusätzlich `desu`), roBrowserLegacy (GitHub

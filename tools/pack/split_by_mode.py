@@ -2,7 +2,7 @@
 """Splits the staging folders of the competitive pack by game mode so an operator can pick WoE, battleground and PvP
 maps one by one (recipe categories flat-maps / floor, variants woe, bg, pvp).
 
-  split_by_mode.py <staging root>     (default: ~/Dev/OdinGuard-assets/competitive)
+  split_by_mode.py <staging root>     (default: ~/Dev/ro-OdinGuard-assets/competitive)
 
 Reads   <root>/flat-maps-woe-bg-pvp and <root>/floor-flat-woe-bg-pvp   (made by build_categories.sh)
 Writes  <root>/flat-maps-{woe,bg,pvp} and <root>/floor-flat-{woe,bg,pvp}
@@ -65,7 +65,7 @@ def split(src, dst_prefix):
 
 
 def main():
-    root = os.path.expanduser(sys.argv[1] if len(sys.argv) > 1 else '~/Dev/OdinGuard-assets/competitive')
+    root = os.path.expanduser(sys.argv[1] if len(sys.argv) > 1 else '~/Dev/ro-OdinGuard-assets/competitive')
     for src, prefix in (('flat-maps-woe-bg-pvp', 'flat-maps'), ('floor-flat-woe-bg-pvp', 'floor-flat')):
         p = os.path.join(root, src)
         if os.path.isdir(os.path.join(p, 'data')):

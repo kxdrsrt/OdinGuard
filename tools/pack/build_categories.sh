@@ -10,7 +10,7 @@
 #   CLIENT_DIR  client folder with DATA.INI and its GRFs (flat maps and vanilla ground are made from it;
 #               odin*.grf entries of its DATA.INI are ignored so the pack is never built from itself)
 # Optional:
-#   OUT         staging root            (default: $HOME/Dev/OdinGuard-assets/competitive)
+#   OUT         staging root            (default: $HOME/Dev/ro-OdinGuard-assets/competitive)
 #   WORK        cache for extractions   (default: $OUT/.work)
 #   RGRF        rgrf CLI                (default: rgrf in PATH; build: cargo build --release -p rgrf-cli)
 #   TEST_GRF_DIR  if set: build one test GRF per staging folder there and verify it
@@ -28,7 +28,7 @@ REPO="$(cd "$HERE/../.." && pwd)"
 MAN="$REPO/assets/competitive/manifests"
 PY="python3 $HERE/competitive.py"
 RGRF="${RGRF:-rgrf}"
-OUT="${OUT:-$HOME/Dev/OdinGuard-assets/competitive}"
+OUT="${OUT:-$HOME/Dev/ro-OdinGuard-assets/competitive}"
 WORK="${WORK:-$OUT/.work}"
 : "${DARK_DIR:?set DARK_DIR to the folder with dark.grf, dark2.grf, nodelay.grf}"
 : "${CLIENT_DIR:?set CLIENT_DIR to the client folder with DATA.INI}"

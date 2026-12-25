@@ -4,7 +4,7 @@ Stand: 2026-11-24 (Teil 2 neu: Kategorien des Competitive-Packs). Werkzeuge: aus
 GRF-Zugriffe, Python + Pillow nur für extrahierte Dateien (Bildstatistik, STR/GND/GAT/RSW-Parser,
 Kacheln zeichnen). Keine Quelldatei wurde verändert; alles Extrahierte liegt unter
 `analysis/_work/{lgp,dark,competitive}/` (per `.gitignore` nicht versioniert); die Staging-Ordner des
-Competitive-Packs unter `~/Dev/OdinGuard-assets/competitive/` (außerhalb des Repos).
+Competitive-Packs unter `~/Dev/ro-OdinGuard-assets/competitive/` (außerhalb des Repos).
 
 Kennzeichnung: **[gemessen]** = mit RustyGRF/Python an den Dateien gemessen · **[gelesen]** = aus
 Quelltext/Konfiguration gelesen (roBrowserLegacy, xAthena, Client-Strings) · **[vermutet]** =
@@ -370,7 +370,7 @@ Quell-GRF, Archivpfad, Zielpfad, MD5, Größe: `assets/competitive/manifests/<ka
 
 ### 2.4 Kategorien, Staging-Ordner und Größen **[gemessen]**
 
-Staging: `~/Dev/OdinGuard-assets/competitive/<ordner>/data/...` (außerhalb des Repos), Rezept:
+Staging: `~/Dev/ro-OdinGuard-assets/competitive/<ordner>/data/...` (außerhalb des Repos), Rezept:
 `assets/competitive/recipe.toml`, Erzeugung: `tools/pack/build_categories.sh`. Test-GRFs:
 `<rgrf-out>/odin-dark-<ordner>.grf` (RustyGRF `grf_build`, zlib 9, 0x200; `grf_verify`
 jeweils 0 Fehler, 0 Warnungen). MB = 10⁶ Byte.
@@ -493,10 +493,10 @@ cpal, data). Prüfung aller Staging-Pfade gegen den Dev-Client (`analysis/_work/
 | `analysis/_work/lgp/own/*` | eigene Zeichnungen (`tools/make_tiles.py`, 2026-11-23) |
 | `analysis/_work/dark/pack/data/texture/**` (135) | `dark.grf`, `data\Texture\…` (MD5 in `uebernehmbar.tsv`; in dark2 identisch) |
 | `analysis/_work/dark/pack/data/*.gnd` (59) | abgeleitet aus `client-dev/ragnarok/data.grf` (Gravity-Original) + Kachelzuordnung aus dark.grf |
-| `~/Dev/OdinGuard-assets/competitive/{trees,barricades,pneuma,effects,ui,other}/` | `dark2.grf` (sha256 `045c71de65804624e28fe0a7c4e8225a6408ead27831911a5f9e1f21daa1a748`), einzelne Pfade `dark.grf` (`f7baefcdcb8475a4c37e268329cefedcb75357165b7cf1f069c662596ba906ae`); Liste je Datei in `assets/competitive/manifests/` |
-| `~/Dev/OdinGuard-assets/competitive/nodelay/` | `nodelay.grf` (`0dba7a75f6a5f48c2588fb64387b6529d594e4c0ab04b27879eb4911508c8f11`) |
-| `~/Dev/OdinGuard-assets/competitive/flat-maps-*/` | `rgrf map flat` aus `client-dev/ragnarok` (data.grf `cc0f830827bf9468316e4c56a727140ebf9034c7be17ee282c6b073c843d5737`, cdata, core, cpal) |
-| `~/Dev/OdinGuard-assets/competitive/floor*/` | GND des Clients bzw. der Flachmaps + Kacheln und WoE-Markierungen aus dark2.grf (`tools/pack/competitive.py floor`) |
+| `~/Dev/ro-OdinGuard-assets/competitive/{trees,barricades,pneuma,effects,ui,other}/` | `dark2.grf` (sha256 `045c71de65804624e28fe0a7c4e8225a6408ead27831911a5f9e1f21daa1a748`), einzelne Pfade `dark.grf` (`f7baefcdcb8475a4c37e268329cefedcb75357165b7cf1f069c662596ba906ae`); Liste je Datei in `assets/competitive/manifests/` |
+| `~/Dev/ro-OdinGuard-assets/competitive/nodelay/` | `nodelay.grf` (`0dba7a75f6a5f48c2588fb64387b6529d594e4c0ab04b27879eb4911508c8f11`) |
+| `~/Dev/ro-OdinGuard-assets/competitive/flat-maps-*/` | `rgrf map flat` aus `client-dev/ragnarok` (data.grf `cc0f830827bf9468316e4c56a727140ebf9034c7be17ee282c6b073c843d5737`, cdata, core, cpal) |
+| `~/Dev/ro-OdinGuard-assets/competitive/floor*/` | GND des Clients bzw. der Flachmaps + Kacheln und WoE-Markierungen aus dark2.grf (`tools/pack/competitive.py floor`) |
 | `analysis/_work/lgp/ref/*.js` | roBrowserLegacy (GitHub MrAntares/roBrowserLegacy, master), nur gelesen |
 | Unit-Nutzung | xAthena `db/pre-re/skill_db.yml`, `db/re/skill_db.yml`, `src/map/skill.hpp` |
 

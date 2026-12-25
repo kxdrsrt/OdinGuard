@@ -13,7 +13,7 @@
 # grf_bytes = test GRF built with rgrf build (zlib 9, 0x200), rgrf verify: 0 errors.
 
 schema = 1
-staging_root = "~/Dev/OdinGuard-assets/competitive"   # outside the repository
+staging_root = "~/Dev/ro-OdinGuard-assets/competitive"   # outside the repository
 manifests = "assets/competitive/manifests"
 
 # Later folders overwrite earlier ones with the same path. floor-flat-* must come after flat-maps-*.
